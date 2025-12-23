@@ -5,45 +5,38 @@ import { Disc3, Music } from "lucide-react";
 
 const fullDiscography = [
   {
-    year: "2025",
-    title: "Ancestralidade",
+    year: "2023",
+    title: "Lições de Amor (1ª Parte)",
     type: "Album",
-    cover: "/images/album_ancestralidade.jpg",
-    tracks: ["Nzambi é Que Manda Mesmo", "Cofres do Céu", "Raízes", "Luanda", "Espírito"]
+    cover: "/images/anselmo_4.jpg",
+    tracks: ["Nzambi é Que Manda Mesmo", "Cofres do Céu", "Tudo Bem", "Lições de Amor", "Minha Vida"]
   },
   {
-    year: "2019",
-    title: "The Gentleman",
+    year: "2020",
+    title: "Momentos",
     type: "Album",
-    cover: "/images/album_gentleman.jpg",
-    tracks: ["Perigosa", "Último Poeta", "Se Eu Soubesse", "Nossas Coisas", "Dona"]
+    cover: "/images/anselmo_2.jpg",
+    tracks: ["Momentos", "Perigosa", "Último Poeta", "Se Eu Soubesse", "Nossas Coisas", "Dona"]
   },
   {
-    year: "2015",
-    title: "King Ckwa",
+    year: "2016",
+    title: "Amor é Cego",
     type: "Album",
-    cover: "/images/album_kingckwa.jpg",
-    tracks: ["Vamos Ficar Por Aqui", "Tu és a Mulher", "Spetxa One", "African Beauty", "Muita Areia"]
-  },
-  {
-    year: "2013",
-    title: "Los Compadres",
-    type: "Collab Album",
-    cover: "/images/album_loscompadres.jpg",
-    tracks: ["É Melhor Não Duvidar", "Uma Só Palavra", "Baby Tu Sabes", "Swagg Alliu", "Mapolopolo"]
+    cover: "/images/album_amor_cego.jpg",
+    tracks: ["Única Mulher", "Amor é Cego", "Vamos Ficar Por Aqui", "Tu és a Mulher", "African Beauty"]
   },
   {
     year: "2011",
-    title: "Calor & Frio",
+    title: "A Dor do Cupido",
     type: "Album",
-    cover: "/images/album_calorefrio.jpg",
-    tracks: ["Dá Só", "Calor e Frio", "Casamento", "Bo Tem Mel", "Pokémon e Picachu"]
+    cover: "/images/album_dor_cupido.jpg",
+    tracks: ["A Dor do Cupido", "Atira Água", "Calor e Frio", "Casamento", "Bo Tem Mel"]
   },
   {
     year: "2008",
     title: "Lágrimas",
     type: "Album",
-    cover: "/images/album_lagrimas.jpg",
+    cover: "/images/anselmo_1.jpg",
     tracks: ["Lágrimas", "Dá-me Mais", "Vou Ter Saudades", "Será Que É Amor", "Adeus"]
   }
 ];
@@ -68,7 +61,7 @@ export default function DiscographyPage() {
               Discografia Completa
             </h1>
             <p className="text-white/60 max-w-2xl mx-auto text-lg font-light">
-              Uma jornada musical através dos anos. De "Lágrimas" a "Ancestralidade", explore a evolução sonora do King Ckwa.
+              Uma jornada musical através dos anos. De "Lágrimas" a "Lições de Amor", explore a evolução sonora de Anselmo Ralph e seus maiores sucessos.
             </p>
           </motion.div>
 
@@ -97,14 +90,29 @@ export default function DiscographyPage() {
                     </div>
                   </div>
                   
-                  {/* Decorative Vinyl Record behind */}
-                  <div className={`absolute top-0 ${index % 2 === 0 ? 'right-0 translate-x-1/4' : 'left-0 -translate-x-1/4'} h-full aspect-square rounded-full bg-black border border-white/10 z-0 flex items-center justify-center transition-transform duration-700 group-hover:translate-x-1/2 group-hover:rotate-180 hidden lg:flex`}>
+                  {/* Decorative Vinyl Record behind - Desktop */}
+                  <div className={`absolute top-0 ${index % 2 === 0 ? 'right-0 translate-x-1/4' : 'left-0 -translate-x-1/4'} h-full aspect-square rounded-full bg-black border border-white/10 z-0 flex items-center justify-center transition-transform duration-700 ${index % 2 === 0 ? 'group-hover:translate-x-1/2' : 'group-hover:-translate-x-1/2'} group-hover:rotate-180 hidden lg:flex`}>
                     <div className="w-1/3 h-1/3 rounded-full bg-gradient-to-br from-primary to-black border-4 border-black" />
                   </div>
+
+                  {/* Decorative Vinyl Record - Mobile */}
+                  <motion.div 
+                    className="absolute top-1/2 left-1/2 w-3/4 h-3/4 rounded-full bg-black border border-white/10 z-0 flex items-center justify-center lg:hidden -translate-x-1/2 -translate-y-1/2"
+                    initial={{ x: "-50%", y: "-50%", opacity: 0, rotate: 0, scale: 0.8 }}
+                    whileInView={{ x: "20%", y: "20%", opacity: 1, rotate: 180, scale: 1 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
+                  >
+                    <div className="w-1/3 h-1/3 rounded-full bg-gradient-to-br from-primary to-black border-4 border-black" />
+                  </motion.div>
                 </div>
 
                 {/* Album Info */}
-                <div className="w-full lg:w-1/2">
+                <motion.div 
+                  className="w-full lg:w-1/2 relative z-20"
+                  whileHover={index % 2 !== 0 ? { x: 20 } : {}}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                >
                   <div className="flex items-center gap-4 mb-4">
                     <span className="text-primary font-bold text-xl">{album.year}</span>
                     <span className="w-12 h-[1px] bg-white/20"></span>
@@ -117,13 +125,18 @@ export default function DiscographyPage() {
                   
                   <div className="space-y-4 mb-10">
                     {album.tracks.map((track, i) => (
-                      <div key={i} className="flex items-center gap-4 py-3 border-b border-white/5 group/track cursor-default hover:bg-white/5 hover:px-4 transition-all">
+                      <motion.div 
+                        key={i} 
+                        className="flex items-center gap-4 py-3 border-b border-white/5 group/track cursor-default hover:bg-white/5 hover:px-4 transition-all"
+                        whileHover={{ x: index % 2 !== 0 ? 10 : 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
                         <span className="text-white/30 text-sm font-mono w-6">0{i + 1}</span>
                         <span className="text-white/70 group-hover/track:text-white transition-colors">{track}</span>
                         <div className="ml-auto opacity-0 group-hover/track:opacity-100 transition-opacity">
                           <Music size={14} className="text-primary" />
                         </div>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                   
@@ -135,7 +148,7 @@ export default function DiscographyPage() {
                       Apple Music
                     </button>
                   </div>
-                </div>
+                </motion.div>
               </motion.div>
             ))}
           </div>

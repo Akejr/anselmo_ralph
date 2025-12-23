@@ -4,40 +4,34 @@ import { useRef } from "react";
 
 const albums = [
   {
-    year: "2025",
+    year: "2023",
     title: "Lições de Amor (1ª Parte)",
     type: "Album",
     cover: "/images/anselmo_4.jpg"
   },
   {
-    year: "2022",
-    title: "Viagens",
-    type: "EP",
-    cover: "/images/anselmo_2.jpg"
-  },
-  {
     year: "2020",
     title: "Momentos",
     type: "Album",
-    cover: "/images/album_amor_cego.jpg"
+    cover: "/images/anselmo_2.jpg"
   },
   {
     year: "2016",
     title: "Amor é Cego",
     type: "Album",
-    cover: "/images/album_amor_cego_2.jpg"
+    cover: "/images/album_amor_cego.jpg"
   },
   {
-    year: "2013",
+    year: "2011",
     title: "A Dor do Cupido",
     type: "Album",
     cover: "/images/album_dor_cupido_2.jpg"
   },
   {
-    year: "2009",
-    title: "O Cupido",
+    year: "2008",
+    title: "Lágrimas",
     type: "Album",
-    cover: "/images/album_cupido.jpg"
+    cover: "/images/anselmo_1.jpg"
   }
 ];
 

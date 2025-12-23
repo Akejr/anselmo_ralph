@@ -9,14 +9,14 @@ const videos = [
     title: "Não Me Toca",
     thumbnail: "/images/album_dor_cupido_2.jpg",
     views: "8.5M Views",
-    date: "2012"
+    date: "2013"
   },
   {
     id: "unica_mulher",
     title: "Única Mulher",
     thumbnail: "/images/album_amor_cego_2.jpg",
     views: "6.2M Views",
-    date: "2013"
+    date: "2016"
   },
   {
     id: "dor_cupido",
@@ -30,7 +30,7 @@ const videos = [
     title: "Um Dois",
     thumbnail: "/images/anselmo_4.jpg",
     views: "5.1M Views",
-    date: "2007"
+    date: "2008"
   },
   {
     id: "atira_agua",
