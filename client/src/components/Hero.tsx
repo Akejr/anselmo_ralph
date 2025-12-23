@@ -87,8 +87,46 @@ export default function Hero() {
         transition={{ delay: 1.5, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
       >
-        <span className="text-[10px] tracking-[0.2em] text-white/50 uppercase">Scroll</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent" />
+        <motion.span 
+          className="text-[10px] tracking-[0.2em] text-white/50 uppercase"
+          animate={{ 
+            opacity: [0.5, 1, 0.5],
+            y: [0, -2, 0]
+          }}
+          transition={{ 
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          Scroll
+        </motion.span>
+        <motion.div 
+          className="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent relative overflow-hidden"
+          animate={{ 
+            scaleY: [1, 1.2, 1],
+          }}
+          transition={{ 
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          {/* Animated dot moving down the line */}
+          <motion.div
+            className="absolute top-0 left-0 w-full h-2 bg-gradient-to-b from-primary to-transparent"
+            animate={{
+              y: [0, 40, 0],
+              opacity: [1, 0.3, 1]
+            }}
+            transition={{
+              duration: 2.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 0.5
+            }}
+          />
+        </motion.div>
       </motion.div>
     </section>
   );

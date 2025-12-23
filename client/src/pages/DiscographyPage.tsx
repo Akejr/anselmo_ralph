@@ -43,11 +43,11 @@ const fullDiscography = [
 
 export default function DiscographyPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-white">
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-white overflow-x-hidden">
       <Navbar />
       
-      <main className="pt-32 pb-24">
-        <div className="container mx-auto px-6">
+      <main className="pt-32 pb-24 overflow-x-hidden">
+        <div className="container mx-auto px-6 overflow-x-hidden">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -99,7 +99,7 @@ export default function DiscographyPage() {
                   <motion.div 
                     className="absolute top-1/2 left-1/2 w-3/4 h-3/4 rounded-full bg-black border border-white/10 z-0 flex items-center justify-center lg:hidden -translate-x-1/2 -translate-y-1/2"
                     initial={{ x: "-50%", y: "-50%", opacity: 0, rotate: 0, scale: 0.8 }}
-                    whileInView={{ x: "20%", y: "20%", opacity: 1, rotate: 180, scale: 1 }}
+                    whileInView={{ x: "10%", y: "10%", opacity: 1, rotate: 180, scale: 1 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
                   >

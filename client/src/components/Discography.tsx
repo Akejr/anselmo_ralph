@@ -53,7 +53,7 @@ export default function Discography() {
   };
 
   return (
-    <section className="py-24 bg-black relative border-t border-white/5">
+    <section className="py-24 bg-black relative border-t border-white/5 overflow-x-hidden">
       <div className="container mx-auto px-6 mb-16 flex items-end justify-between">
         <div>
           <h3 className="text-primary font-bold tracking-[0.2em] text-sm mb-4 uppercase flex items-center gap-4">
