@@ -76,14 +76,14 @@ export default function DiscographyPage() {
                 className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-24 items-center`}
               >
                 {/* Album Cover */}
-                <div className="w-full lg:w-1/2 relative group">
-                  <div className="aspect-square relative z-10 bg-black shadow-2xl overflow-hidden">
+                <div className="w-full lg:w-1/2 relative group touch-pan-y">
+                  <div className="aspect-square relative z-10 bg-black shadow-2xl overflow-hidden touch-pan-y">
                     <img 
                       src={album.cover} 
                       alt={album.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 lg:group-hover:scale-105 touch-pan-y"
                     />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-black/20 opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
                         <Disc3 className="text-white w-10 h-10 animate-spin-slow" />
                       </div>
@@ -109,8 +109,8 @@ export default function DiscographyPage() {
 
                 {/* Album Info */}
                 <motion.div 
-                  className="w-full lg:w-1/2 relative z-20"
-                  whileHover={index % 2 !== 0 ? { x: 20 } : {}}
+                  className="w-full lg:w-1/2 relative z-20 touch-pan-y"
+                  whileHover={typeof window !== 'undefined' && window.innerWidth >= 1024 && index % 2 !== 0 ? { x: 20 } : {}}
                   transition={{ duration: 0.7, ease: "easeOut" }}
                 >
                   <div className="flex items-center gap-4 mb-4">
@@ -127,13 +127,13 @@ export default function DiscographyPage() {
                     {album.tracks.map((track, i) => (
                       <motion.div 
                         key={i} 
-                        className="flex items-center gap-4 py-3 border-b border-white/5 group/track cursor-default hover:bg-white/5 hover:px-4 transition-all"
-                        whileHover={{ x: index % 2 !== 0 ? 10 : 0 }}
+                        className="flex items-center gap-4 py-3 border-b border-white/5 group/track cursor-default lg:hover:bg-white/5 lg:hover:px-4 transition-all touch-pan-y"
+                        whileHover={typeof window !== 'undefined' && window.innerWidth >= 1024 && index % 2 !== 0 ? { x: 10 } : {}}
                         transition={{ duration: 0.3 }}
                       >
                         <span className="text-white/30 text-sm font-mono w-6">0{i + 1}</span>
-                        <span className="text-white/70 group-hover/track:text-white transition-colors">{track}</span>
-                        <div className="ml-auto opacity-0 group-hover/track:opacity-100 transition-opacity">
+                        <span className="text-white/70 lg:group-hover/track:text-white transition-colors">{track}</span>
+                        <div className="ml-auto opacity-0 lg:group-hover/track:opacity-100 transition-opacity">
                           <Music size={14} className="text-primary" />
                         </div>
                       </motion.div>
@@ -141,10 +141,10 @@ export default function DiscographyPage() {
                   </div>
                   
                   <div className="flex gap-4">
-                    <button className="px-8 py-3 bg-white text-black font-bold tracking-widest hover:bg-primary hover:text-white transition-colors uppercase text-sm">
+                    <button className="px-8 py-3 bg-white text-black font-bold tracking-widest lg:hover:bg-primary lg:hover:text-white transition-colors uppercase text-sm">
                       Ouvir no Spotify
                     </button>
-                    <button className="px-8 py-3 border border-white/20 text-white font-bold tracking-widest hover:bg-white hover:text-black transition-colors uppercase text-sm">
+                    <button className="px-8 py-3 border border-white/20 text-white font-bold tracking-widest lg:hover:bg-white lg:hover:text-black transition-colors uppercase text-sm">
                       Apple Music
                     </button>
                   </div>

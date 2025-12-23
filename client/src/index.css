@@ -191,6 +191,23 @@
     box-sizing: border-box;
   }
 
+  /* Melhora o scroll no mobile */
+  @media (max-width: 1023px) {
+    * {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    
+    /* Desabilita hover effects no mobile */
+    .group:hover .group-hover\:scale-105 {
+      transform: none !important;
+    }
+    
+    .group:hover .group-hover\:opacity-100 {
+      opacity: 0 !important;
+    }
+  }
+
   /* Custom Scrollbar Styles */
   .custom-scrollbar {
     scrollbar-width: thin;
